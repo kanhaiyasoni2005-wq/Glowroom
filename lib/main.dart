@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:glowroom/consonant/appthem.dart';
 import 'package:glowroom/firebase_options.dart';
+import 'package:glowroom/provider/cartprovider.dart';
 import 'package:glowroom/provider/provider.dart';
 import 'package:glowroom/screen/bottomnav.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,7 @@ WidgetsFlutterBinding.ensureInitialized();
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_)=>Glowroom()),
+        ChangeNotifierProvider(create: (_)=>Cartprovider()),
       ],
       child:
     const MyApp(),));

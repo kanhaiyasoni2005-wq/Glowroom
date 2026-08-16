@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:glowroom/consonant/appcolous.dart';
 import 'package:glowroom/consonant/apptext.dart';
+import 'package:glowroom/screen/cart_screen.dart';
 
 import 'package:glowroom/screen/icons.dart';
 
@@ -69,7 +70,9 @@ final List<Map<String, dynamic>> page = [
           ),
           Padding(
             padding: const EdgeInsets.all(14),
-            child: Icon(Icons.shopping_cart),
+            child: IconButton(onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context) => CartScreen()));
+            }, icon: Icon(Icons.shopping_cart)),
           ),
         ],
         centerTitle: false,

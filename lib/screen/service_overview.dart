@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:glowroom/consonant/apptext.dart';
 import 'package:glowroom/model/model.dart';
+import 'package:glowroom/provider/cartprovider.dart';
 import 'package:glowroom/screen/icons.dart';
+import 'package:provider/provider.dart';
 
 class Serviceoverview extends StatelessWidget{
   final ServiceModel service;
@@ -61,7 +63,11 @@ class Serviceoverview extends StatelessWidget{
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("Quty"),
-                    ElevatedButton(onPressed: (){}, child: Text("Add to cart")),
+                    ElevatedButton(onPressed: (){
+                      final data = ServiceModel(desc: service.desc, image: service.image  , name: service.name, price: service.price);
+                      context.read<Cartprovider>().addtocart(data);
+
+                    }, child: Text("Add to cart")),
                   ],
                 ),
               ),
